@@ -1,0 +1,9 @@
+trunc_190.smali[88,4] Invalid register: v30. Must be between v0 and v15, inclusive.
+trunc_190.smali[93,4] Invalid register: v30. Must be between v0 and v15, inclusive.
+trunc_190.smali[112,4] Invalid register: v21. Must be between v0 and v15, inclusive.
+trunc_190.smali[116,4] Invalid register: v22. Must be between v0 and v15, inclusive.
+trunc_190.smali[126,4] Invalid register: v23. Must be between v0 and v15, inclusive.
+trunc_190.smali[132,4] Invalid register: v18. Must be between v0 and v15, inclusive.
+trunc_190.smali[134,4] Invalid register: v19. Must be between v0 and v15, inclusive.
+trunc_190.smali[138,4] Invalid register: v24. Must be between v0 and v15, inclusive.
+trunc_190.smali[144,4] Invalid register: v23. Must be between v0 and v15, inclusive.

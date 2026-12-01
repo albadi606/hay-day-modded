@@ -1,0 +1,2 @@
+trunc_100.smali[88,4] Invalid register: v30. Must be between v0 and v15, inclusive.
+trunc_100.smali[93,4] Invalid register: v30. Must be between v0 and v15, inclusive.

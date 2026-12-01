@@ -1,0 +1,1 @@
+_smtest3/t_regs.smali[7,4] Invalid register: v27. Must be between v0 and v15, inclusive.

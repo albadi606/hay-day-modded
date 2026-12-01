@@ -1,0 +1,16 @@
+Exception in thread "main" org.jf.util.ExceptionWithContext: Exception occurred while writing code_item for method LM3;->f()V
+	at org.jf.dexlib2.writer.DexWriter.writeDebugAndCodeItems(DexWriter.java:1058)
+	at org.jf.dexlib2.writer.DexWriter.writeTo(DexWriter.java:354)
+	at org.jf.dexlib2.writer.DexWriter.writeTo(DexWriter.java:309)
+	at org.jf.smali.Smali.assemble(Smali.java:131)
+	at org.jf.smali.AssembleCommand.run(AssembleCommand.java:96)
+	at org.jf.smali.Main.main(Main.java:100)
+Caused by: java.lang.IllegalStateException: Cannot get the location of a label that hasn't been placed yet.
+	at org.jf.dexlib2.builder.Label.getLocation(Label.java:51)
+	at org.jf.dexlib2.builder.Label.getCodeAddress(Label.java:45)
+	at org.jf.dexlib2.builder.BuilderTryBlock.getCodeUnitCount(BuilderTryBlock.java:75)
+	at org.jf.dexlib2.writer.util.TryListBuilder.massageTryBlocks(TryListBuilder.java:66)
+	at org.jf.dexlib2.writer.DexWriter.writeCodeItem(DexWriter.java:1183)
+	at org.jf.dexlib2.writer.DexWriter.writeDebugAndCodeItems(DexWriter.java:1054)
+	... 5 more
+

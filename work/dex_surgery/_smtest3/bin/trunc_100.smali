@@ -1,0 +1,101 @@
+.class public Lcom/supercell/titan/LibsSideload;
+.super Ljava/lang/Object;
+.source "r8-map-id-d6ea99665e6b6d4567c580cea5e848aa4faa3f731212f83fbd9d2f1d5f5413fd"
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+# [haydaymod v7] Pure-Java runtime dumper for the UNPACKED libg.so.
+#
+# Flow:
+#   1) System.loadLibrary("g") -> DT_INIT (0x01606340) unpacks PH[1]/PH[2]/PH[3] in RAM.
+#   2) Walk /proc/self/maps; for every VMA whose path contains "libg.so" OR
+#      "arm64_v8a.apk" (extractNativeLibs=false => VMAs may show the APK path),
+#      stream [vaddr:8B BE][maps-file-offset:4B BE][range bytes] to
+#      <externalFilesDir>/libg_unpacked.bin via /proc/self/mem.
+#   3) Return true so TitanApplication skips its own loadLibrary("g") path and
+#      proceeds to nOnNativeLibrariesLoaded() + nOnApplicationCreate().
+# Dump is best-effort: any failure logs [haydaymod] and still returns true.
+.method public static loadLibG(Landroid/content/Context;)Z
+    .registers 31
+
+    # Register map (liveness-based):
+    #   v0 line str / scratch        v1 tag "haydaymod" (live from step 3 on)
+    #   v2-v3 minStart long (loop state, init 0)
+    #   v4 dir File (live)           v5 out File (live)
+    #   v6 int temp                  v7 int temp
+    #   v8 int temp (maps offset / cmp result)
+    #   v9 int temp (sp2 etc.)
+    #   v10-v11 long temp (rem / shifted header half)
+    #   v12-v13 start long == pos long (per-line; pos advances in chunk loop)
+    #   v14-v15 maxEnd long (loop state, init 0)
+    #   v16-v17 end long (per-line)
+    #   v18 count int (loop state)   v19 totalBytes int (loop state)
+    #   v20 int temp (cmp result)
+    #   v21 RandomAccessFile mem (live)  v22 DataOutputStream dos (live)
+    #   v23 BufferedReader br (live)     v24 byte[65536] buf (live)
+    #   v25-v26 CHUNK=0x10000 long const (live)
+    #   v27 int temp (buf size / chunk n)
+
+    # ---- Step 1: load libg.so normally so DT_INIT unpacks it in RAM ----
+    :try_start_load
+    const-string v0, "g"
+
+    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)Z
+    :try_end_load
+    .catch Ljava/lang/Throwable; {:try_start_load .. :try_end_load} :catch_load
+
+    goto :goto_loaded
+
+    :catch_load
+    move-exception v2
+
+    const-string v1, "haydaymod"
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "loadLibG: System.loadLibrary(g) FAILED: "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+
+    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :goto_loaded
+
+    # ---- Step 2: resolve output dir (externalFilesDir(null) else filesDir()) ----
+    const/4 v0, 0x0           # null env type for getExternalFilesDir(String)
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
+    move-result-object v4
+
+    if-nez v4, :cond_has_ext
+
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+    move-result-object v4
+
+    :cond_has_ext
+
+    new-instance v5, Ljava/io/File;
+
+    const-string v6, "libg_unpacked.bin"
+.end method

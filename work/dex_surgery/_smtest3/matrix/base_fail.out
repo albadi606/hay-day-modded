@@ -1,0 +1,4 @@
+Exception in thread "main" java.lang.IllegalArgumentException: Cannot find file or directory "_smtest3/matrix/base_fail.smali"
+	at org.jf.smali.Smali.assemble(Smali.java:83)
+	at org.jf.smali.AssembleCommand.run(AssembleCommand.java:96)
+	at org.jf.smali.Main.main(Main.java:100)

@@ -1,0 +1,37 @@
+# Inputs and generated artifacts — never commit these
+apk/
+build/
+releases/
+work/jadx_out/
+work/apktool_base/
+work/so_extracted/
+work/resources/
+work/analysis/*.log
+work/analysis/*.txt
+work/dex_surgery/smali_classes2_pristine/
+work/dex_surgery/verify_*/
+
+# Game-derived smali/dex are regenerable and copyrighted — never commit them.
+# Exceptions: the original injected research code and the assembler micro-tests.
+*.smali
+!work/dex_surgery/_smtest*/**
+!work/dex_surgery/smali_classes2/com/haydaymod/Watchdog.smali
+!work/dex_surgery/smali_classes4/com/supercell/titan/LibsSideload.smali
+*.dex
+
+# Binaries / secrets / device artifacts
+*.apk
+*.so
+*.bin
+*.keystore
+*.jks
+*.pid
+server.log
+*.png
+*.jpg
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
